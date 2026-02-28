@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HỌC VIỆN MEME HÓA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Nền động -->
+<div class="bg-gradient"></div>
+<div class="particles" id="particles"></div>
+<div class="feedback" id="feedback">✅</div>
+
+<!-- ========== TRANG CHỦ ========== -->
+<div class="screen active" id="home-screen">
+  <span class="boss-home">👾</span>
+  <h1 class="game-title">HỌC VIỆN MEME HÓA</h1>
+  <p class="game-subtitle">⚔️ Học Là Đánh Meme ⚔️</p>
+  <button class="btn btn-primary" onclick="showSubjects()" style="padding:1.1rem 3rem;font-size:1.1rem;">
+    🎮 Bắt Đầu Đánh Boss
+  </button>
+  <button class="btn btn-secondary" onclick="showCollection()" style="padding:0.75rem 2rem;">
+    🃏 Bộ Sưu Tập
+  </button>
+  <div class="home-desc">
+    ✅ Trả lời đúng → Boss mất <strong>20 HP</strong> 💥<br>
+    ❌ Trả lời sai → Bạn mất <strong>10 HP</strong> 🤕<br>
+    🏆 Tiêu diệt Boss hoặc hoàn thành 6 câu hỏi để thắng!
+  </div>
+</div>
+
+<!-- ========== BỘ SƯU TẬP ========== -->
+<div class="screen" id="collection-screen">
+  <div class="col-wrap">
+    <div class="col-header">
+      <button class="btn-back" onclick="goHome()">← Quay lại</button>
+      <h2 class="col-title">🃏 Bộ Sưu Tập Thẻ</h2>
+      <p class="col-sub">Đánh bại Boss từng môn để mở khóa thẻ huyền thoại!</p>
+    </div>
+    <div class="col-progress" id="col-progress"></div>
+    <div class="col-grid" id="col-grid"><!-- JS render --></div>
+  </div>
+</div>
+
+<!-- ========== CHỌN MÔN HỌC ========== -->
+<div class="screen" id="subject-screen">
+  <div class="subject-wrap">
+    <div class="subject-header">
+      <button class="btn-back" onclick="goHome()">← Quay lại</button>
+      <h2 class="subject-title">📚 Chọn Môn Học</h2>
+      <p class="subject-sub">Chọn môn để bắt đầu chiến đấu với Boss!</p>
+    </div>
+    <div class="subject-grid" id="subject-grid"><!-- JS render --></div>
+  </div>
+</div>
+
+<!-- ========== CHIẾN ĐẤU ========== -->
+<div class="screen" id="battle-screen">
+  <div class="battle-wrap">
+
+    <!-- Thanh máu -->
+    <div class="hp-row">
+      <div class="hp-card">
+        <div class="hp-label"><span>👾 Boss</span><span id="boss-hp-txt">100/100</span></div>
+        <div class="hp-bar-bg"><div class="hp-bar-fill boss-fill" id="boss-bar" style="width:100%"></div></div>
+      </div>
+      <div class="hp-card">
+        <div class="hp-label"><span>🧑‍🎓 Bạn</span><span id="player-hp-txt">50/50</span></div>
+        <div class="hp-bar-bg"><div class="hp-bar-fill player-fill" id="player-bar" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="info-bar">
+      <span>Câu <span id="q-cur">1</span> / <span id="q-tot">6</span></span>
+      <span class="score-val">⭐ <span id="score-val">0</span></span>
+    </div>
+
+    <!-- Boss -->
+    <div class="boss-area" id="boss-area">
+      <span class="boss-sprite" id="boss-sprite">👾</span>
+      <div class="boss-name">☠️ Boss Tri Thức ☠️</div>
+    </div>
+
+    <!-- Câu hỏi -->
+    <div class="q-card" id="q-card"><!-- JS render --></div>
+
+  </div>
+</div>
+
+<!-- ========== KẾT THÚC ========== -->
+<div class="screen" id="end-screen">
+  <div class="end-title" id="end-title"></div>
+  <div class="end-sub" id="end-sub"></div>
+  <div id="meme-wrap"></div>
+  <div class="end-btns">
+    <button class="btn btn-primary" onclick="startGame()">🔄 Chơi Lại</button>
+    <button class="btn btn-secondary" onclick="goHome()">🏠 Trang Chủ</button>
+    <button class="btn btn-secondary" onclick="showCollection()">🃏 Bộ Sưu Tập</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
